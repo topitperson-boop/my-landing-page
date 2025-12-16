@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приватний викладач програмування | Навчання з нуля</title>
+    <meta name="description" content="Індивідуальні уроки програмування для дітей та дорослих. Python, Web, Scratch.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6',
+                            600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        /* Custom scrollbar to match modern feel */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; }
+        .dark ::-webkit-scrollbar-thumb { background: #334155; }
+        
+       
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+    <script>
+        const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeZnZBy6CdosuA4iNG3aa3Z2ZQ5GUMJOs3G7LVqkX7H3j3yJw/viewform?usp=header";
+        const SITE_NAME = "UpSkillCode";
+        const SLOGAN = "Навчання програмуванню з нуля до реальних проєктів";
+        const CURRENT_YEAR = new Date().getFullYear();
+    </script>
+
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-5 bg-transparent">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-bold text-xl md:text-2xl tracking-tighter text-brand-700 dark:text-brand-400">
+                <i data-lucide="terminal" class="w-6 h-6 md:w-8 md:h-8"></i>
+                <span id="site-name-desktop">UpSkillCode</span>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">Про мене</a>
+                <a href="#courses" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">Напрямки</a>
+                <a href="#format" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">Формат</a>
+                <a href="#advantages" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">Переваги</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZnZBy6CdosuA4iNG3aa3Z2ZQ5GUMJOs3G7LVqkX7H3j3yJw/viewform?usp=header" target="_blank" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">Записатися</a>
+                
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <i data-lucide="sun" class="hidden dark:block"></i>
+                    <i data-lucide="moon" class="block dark:hidden"></i>
+                </button>
+
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZnZBy6CdosuA4iNG3aa3Z2ZQ5GUMJOs3G7LVqkX7H3j3yJw/viewform?usp=header" target="_blank" class="bg-brand-600 hover:bg-brand-700 text-white shadow-lg hover:shadow-xl px-4 py-2 text-sm rounded-full font-semibold transition-all duration-300">
+                    Записатися
+                </a>
+            </div>
+
+            <div class="flex items-center gap-4 md:hidden">
+                <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="sun" class="hidden dark:block"></i>
+                    <i data-lucide="moon" class="block dark:hidden"></i>
+                </button>
+                <button id="menu-btn" class="text-slate-900 dark:text-white">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white dark:bg-slate-900 shadow-xl border-b dark:border-slate-800 p-4 flex flex-col gap-4">
+            <a href="#about" class="text-lg font-medium text-slate-800 dark:text-slate-200 py-2 border-b border-slate-100 dark:border-slate-800 mobile-link">Про мене</a>
+            <a href="#courses" class="text-lg font-medium text-slate-800 dark:text-slate-200 py-2 border-b border-slate-100 dark:border-slate-800 mobile-link">Напрямки</a>
+            <a href="#format" class="text-lg font-medium text-slate-800 dark:text-slate-200 py-2 border-b border-slate-100 dark:border-slate-800 mobile-link">Формат</a>
+            <a href="#advantages" class="text-lg font-medium text-slate-800 dark:text-slate-200 py-2 border-b border-slate-100 dark:border-slate-800 mobile-link">Переваги</a>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZnZBy6CdosuA4iNG3aa3Z2ZQ5GUMJOs3G7LVqkX7H3j3yJw/viewform?usp=header" target="_blank" class="text-lg font-medium text-slate-800 dark:text-slate-200 py-2 border-b border-slate-100 dark:border-slate-800 mobile-link">Записатися</a>
+            
+            <div class="pt-2">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZnZBy6CdosuA4iNG3aa3Z2ZQ5GUMJOs3G7LVqkX7H3j3yJw/viewform?usp=header" target="_blank" class="block w-full text-center bg-brand-600 text-white py-3 rounded-full font-semibold">
+                    Записатися на урок
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 md:pt-48 md:pb-32 px-4 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 w-[600px] h-[600px] bg-brand-500/10 dark:bg-brand-500/5 rounded-full blur-3xl translate-x-1/3 -translate-y-1/4"></div>
+        <div class="absolute bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-3xl -translate-x-1/4 translate-y-1/4"></div>
+
+        <div class="container mx-auto max-w-4xl text-center" data-aos="fade-up" data-aos-duration="800">
+            <span class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-900/30 rounded-full">
+                Приватні уроки програмування
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight">
+                Стань програмістом <br class="hidden md:block" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">
+                    з нуля до профі
+                </span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Навчання програмуванню з нуля до реальних проєктів. Індивідуальний підхід, багато практики та пояснення складних речей простими словами
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZnZBy6CdosuA4iNG3aa3Z2ZQ5GUMJOs3G7LVqkX7H3j3yJw/viewform?usp=header" target="_blank" class="bg-brand-600 hover:bg-brand-700 text-white shadow-lg hover:shadow-xl px-8 py-4 text-lg rounded-full font-semibold transition-all duration-300 min-w-[200px]">
+                    Записатися на урок
+                </a>
+                <a href="#courses" class="text-slate-600 dark:text-slate-400 font-medium hover:text-brand-600 dark:hover:text-brand-400 transition-colors px-6 py-3">
+                    Дізнатися більше ↓
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-white dark:bg-slate-900">
+    <div class="container mx-auto px-4 md:px-6 max-w-4xl text-center">
+
+        
+
+        <div class="flex justify-center items-center gap-2 text-brand-600 dark:text-brand-400 font-semibold mb-4" data-aos="fade-down">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span>ПРО ВИКЛАДАЧА</span>
+        </div>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-6" data-aos="fade-up">
+            Індивідуальне навчання програмуванню<br class="hidden md:block">
+            без зайвої теорії
+        </h2>
+
+        <p class="text-lg text-slate-600 dark:text-slate-300 mb-12 leading-relaxed max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+            Я — практикуючий розробник та репетитор. Пояснюю складні речі простими словами,
+            допомагаю зрозуміти логіку програмування та впевнено створювати власні проєкти —
+            від перших рядків коду до реальних застосунків
+        </p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+            
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800"
+                 data-aos="zoom-in">
+                <div class="w-12 h-12 mb-4 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Для дітей і дорослих</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Працюю з різним віком і рівнем підготовки — від повного нуля
+                </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800"
+                 data-aos="zoom-in" data-aos-delay="100">
+                <div class="w-12 h-12 mb-4 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center">
+                    <i data-lucide="settings" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Індивідуальна програма</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Підлаштовую темп і теми під ваші цілі та графік
+                </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800"
+                 data-aos="zoom-in" data-aos-delay="200">
+                <div class="w-12 h-12 mb-4 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center">
+                    <i data-lucide="code-2" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Практика з першого заняття</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Реальні задачі, проєкти, логіка — не а уха теорія
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section id="courses" class="py-20 bg-slate-50 dark:bg-slate-950">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Напрямки Навчання</h2>
+                <p class="text-lg text-slate-600 dark:text-slate-400">Оберіть те, що цікавить саме вас.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 dark:border-slate-800 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 rounded-xl bg-yellow-500 bg-opacity-10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="code-2" class="w-7 h-7 text-slate-800 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Python</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Основи синтаксису</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Алгоритмічні задачі</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Telegram-боти</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>SQLite3 (бази даних)</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Web-розробка на Django</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 dark:border-slate-800 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-14 h-14 rounded-xl bg-orange-500 bg-opacity-10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="gamepad-2" class="w-7 h-7 text-slate-800 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Scratch (для дітей)</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Перші кроки в IT</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Ігри та анімації</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Розвиток логіки</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Навчання через гру</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 dark:border-slate-800 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-14 h-14 rounded-xl bg-blue-500 bg-opacity-10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="globe" class="w-7 h-7 text-slate-800 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Веб-розробка</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>HTML та CSS</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Основи JavaScript</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Сайти-візитки</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Адаптивна верстка</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-shadow border border-slate-100 dark:border-slate-800 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-14 h-14 rounded-xl bg-teal-500 bg-opacity-10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="smartphone" class="w-7 h-7 text-slate-800 dark:text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Мобільні додатки</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Flutter / Android</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>UI та логіка</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Запуск на смартфоні</span></li>
+                        <li class="flex items-start gap-2 text-slate-600 dark:text-slate-400 text-sm"><span class="w-1.5 h-1.5 rounded-full bg-brand-500 mt-2 flex-shrink-0"></span><span>Навчальні проєкти</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="format" class="py-20 bg-white dark:bg-slate-900">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Формат занять</h2>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-center hover:bg-white dark:hover:bg-slate-800 transition-colors" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Індивідуальні уроки</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Уся увага приділяється одному учню. Програма адаптується під ваш рівень та цілі</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-center hover:bg-white dark:hover:bg-slate-800 transition-colors" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Онлайн / Офлайн</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Заняття онлайн (Zoom / Discord / Google Meet) або офлайн — за домовленістю</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-center hover:bg-white dark:hover:bg-slate-800 transition-colors" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Гнучкий графік</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Зручний час занять та можливість перенесення</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 text-center hover:bg-white dark:hover:bg-slate-800 transition-colors" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="home" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Практика та підтримка</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Домашні завдання, перевірка коду та допомога між уроками</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="py-24 bg-slate-50 dark:bg-slate-950">
+    <div class="container mx-auto px-4 md:px-6">
+
+        <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
+                Чому обирають саме мене
+            </h2>
+            <p class="text-lg text-slate-600 dark:text-slate-400">
+                Навчання, орієнтоване на результат, а не на формальності
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-14 h-14 rounded-xl bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="user-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Індивідуальний підхід</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Жодних шаблонних лекцій — навчання під ваші цілі</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-14 h-14 rounded-xl bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="zap" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Максимум практики</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Мінімум сухої теорії, максимум реального коду</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-14 h-14 rounded-xl bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="layout" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Реальні проєкти</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Портфоліо вже під час навчання</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-14 h-14 rounded-xl bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="message-circle" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Постійна підтримка</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Я на звʼязку між заняттями</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all duration-300 group" data-aos="fade-up" data-aos-delay="500">
+                <div class="w-14 h-14 rounded-xl bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <i data-lucide="award" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Зрозуміло для всіх</h3>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Пояснення простими словами — навіть для дітей</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 font-bold text-2xl text-brand-700 dark:text-brand-400 mb-4">
+                        UpSkillCode
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-sm mb-6">
+                        Твій шлях у світ IT починається тут.
+                    </p>
+                </div>
+                </div>
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-8 text-center text-sm text-slate-500">
+                <p>&copy; 2025 UpSkillCode. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init Icons and Animations
+        lucide.createIcons();
+        AOS.init({ once: true, offset: 50 });
+
+        // Logic: Theme Toggle & Mobile Menu
+        const html = document.documentElement;
+        const themeBtns = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        
+        // Оновлення поточної дати у футері
+        document.querySelector('footer p').innerHTML = `&copy; ${new Date().getFullYear()} UpSkillCode. Всі права захищені.`;
+
+
+        // Check Theme
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        // Toggle Theme
+        themeBtns.forEach(btn => {
+            if(btn) btn.addEventListener('click', () => {
+                html.classList.toggle('dark');
+                localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+            });
+        });
+
+        // Toggle Menu
+        if(menuBtn) menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Scroll Effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/80', 'dark:bg-slate-900/80', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.remove('py-5', 'bg-transparent');
+            } else {
+                navbar.classList.remove('bg-white/80', 'dark:bg-slate-900/80', 'backdrop-blur-md', 'shadow-sm', 'py-3');
+                navbar.classList.add('py-5', 'bg-transparent');
+            }
+        });
+    </script>
+</body>
+</html>
